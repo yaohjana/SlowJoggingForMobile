@@ -1,15 +1,19 @@
-const CACHE_NAME = 'slow-jogging-pro-v10';
+const CACHE_NAME = 'slow-jogging-pro-v15';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
+  './styles.css?v=2.0.3',
   './manifest.webmanifest',
   './icon.svg',
-  './js/data.js',
-  './js/storage.js',
-  './js/audio.js',
-  './js/tts.js',
-  './js/app.js'
+  './icons/icon-180.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './js/data.js?v=2.0.3',
+  './js/storage.js?v=2.0.3',
+  './js/audio.js?v=2.0.3',
+  './js/tts.js?v=2.0.3',
+  './js/app.js?v=2.0.3'
 ];
 
 self.addEventListener('install', (event) => {

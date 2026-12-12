@@ -4,21 +4,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-  <meta name="theme-color" content="#06070a" />
+  <meta name="theme-color" content="#f4efe6" />
   <meta name="description" content="專業超慢跑節拍器，支援經書逐字跟拍、自訂經文、多款節拍音色、語音鼓勵與運動紀錄" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="超慢跑 Pro" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
   <title>超慢跑節拍器 Pro</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2.0.3" />
 </head>
 
-<body>
+<body class="theme-paper theme-light">
   <div class="ambient-light" aria-hidden="true"></div>
 
   <div class="app-container">
@@ -37,8 +41,12 @@
       </div>
 
       <div class="header-actions">
-        <button class="icon-btn" id="btnTheme" onclick="App.toggleTheme()" aria-label="切換日間宣紙模式">
-          <span id="btnThemeText">宣紙</span>
+        <button class="icon-btn" id="btnInstall" onclick="App.handleInstallClick()" aria-label="安裝到手機桌面">
+          <span>安裝</span>
+        </button>
+        <button class="icon-btn" id="btnTheme" onclick="App.openModal('themeModal')" aria-label="選擇配色主題">
+          <span class="theme-dot-mini"></span>
+          <span id="btnThemeText">日間</span>
         </button>
         <button class="icon-btn" id="btnHistory" onclick="App.openModal('historyModal')" aria-label="運動紀錄">
           <span>紀錄</span>
@@ -80,7 +88,7 @@
 
       <div class="stage-content" id="stageContent">
         <!-- 經文提詞顯示 -->
-        <div class="text-display hidden font-md" id="textDisplay">
+        <div class="text-display hidden font-xl" id="textDisplay">
           <div class="text-lines-container" id="textLinesContainer"></div>
         </div>
 
@@ -138,7 +146,7 @@
         </button>
         <button class="btn-secondary-stop" id="btnStop" onclick="App.stop()">停止</button>
       </div>
-      <div class="dev-credit">Developed by Dennis.Z @2026 v2.0.0</div>
+      <div class="dev-credit">Developed by Dennis.Z @2026 v2.0.3</div>
     </footer>
   </div>
 
@@ -203,8 +211,9 @@
           </div>
           <div class="segmented" id="fontSegmented">
             <button class="seg-btn" data-size="sm" onclick="App.setFontSize('sm')">精巧</button>
-            <button class="seg-btn active" data-size="md" onclick="App.setFontSize('md')">標準</button>
+            <button class="seg-btn" data-size="md" onclick="App.setFontSize('md')">標準</button>
             <button class="seg-btn" data-size="lg" onclick="App.setFontSize('lg')">特大</button>
+            <button class="seg-btn active" data-size="xl" onclick="App.setFontSize('xl')">超特大</button>
           </div>
         </div>
 
@@ -339,6 +348,58 @@
     </div>
   </div>
 
+  <!-- Modal: 安裝到手機桌面引導 -->
+  <div class="modal" id="installModal" role="dialog" aria-modal="true" aria-label="安裝到手機桌面">
+    <div class="modal-content">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title">安裝到手機桌面</div>
+        <button class="modal-close" onclick="App.closeModal('installModal')" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="install-hero">
+          <img src="./icons/icon-180.png" alt="超慢跑 Pro 圖示" class="install-icon" />
+          <div>
+            <div class="option-item-name">超慢跑 Pro</div>
+            <div class="option-item-desc">加入主畫面後，將以全螢幕無網址列的原生 App 樣貌啟動，並支援離線使用</div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-label"><span>iPhone / iPad（Safari）</span></div>
+          <ol class="install-steps">
+            <li>點擊瀏覽器下方工具列的 <strong>「分享」</strong> 圖示（方框加向上箭頭）</li>
+            <li>往下滑選擇 <strong>「加入主畫面」</strong></li>
+            <li>點擊右上角 <strong>「新增」</strong>，即可從桌面圖示開啟</li>
+          </ol>
+        </div>
+
+        <div class="section-box">
+          <div class="section-label"><span>Android（Chrome）</span></div>
+          <ol class="install-steps">
+            <li>點擊右上角 <strong>「⋮」</strong> 選單</li>
+            <li>選擇 <strong>「安裝應用程式」</strong> 或 <strong>「加到主畫面」</strong></li>
+            <li>確認安裝後，即會出現在桌面與應用程式列表</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: 主題配色 -->
+  <div class="modal" id="themeModal" role="dialog" aria-modal="true" aria-label="選擇配色主題">
+    <div class="modal-content">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title">選擇配色主題</div>
+        <button class="modal-close" onclick="App.closeModal('themeModal')" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal: 運動紀錄 -->
   <div class="modal" id="historyModal" role="dialog" aria-modal="true" aria-label="運動紀錄">
     <div class="modal-content">
@@ -374,11 +435,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./js/data.js"></script>
-  <script src="./js/storage.js"></script>
-  <script src="./js/audio.js"></script>
-  <script src="./js/tts.js"></script>
-  <script src="./js/app.js"></script>
+  <script src="./js/data.js?v=2.0.3"></script>
+  <script src="./js/storage.js?v=2.0.3"></script>
+  <script src="./js/audio.js?v=2.0.3"></script>
+  <script src="./js/tts.js?v=2.0.3"></script>
+  <script src="./js/app.js?v=2.0.3"></script>
 </body>
 
 </html>

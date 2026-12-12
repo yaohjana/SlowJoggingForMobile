@@ -1,7 +1,7 @@
 window.SJ = window.SJ || {};
 
 (function () {
-  const { PRESETS, PROGRAMS, BEAT_PROFILES, PHRASES, TEXTS, TEXT_OPTIONS, Storage, AudioEngine, TTS } = window.SJ;
+  const { PRESETS, THEMES, PROGRAMS, BEAT_PROFILES, PHRASES, TEXTS, TEXT_OPTIONS, Storage, AudioEngine, TTS } = window.SJ;
 
   const WakeLock = {
     sentinel: null,
@@ -69,6 +69,9 @@ window.SJ = window.SJ || {};
     unlockRafId: null,
     unlockStartTime: 0,
 
+    // PWA 安裝提示
+    deferredInstallPrompt: null,
+
     // 鼓勵語
     currentEncouragement: PHRASES[Math.floor(Math.random() * PHRASES.length)],
 
@@ -115,6 +118,7 @@ window.SJ = window.SJ || {};
       // 綁定全域事件（僅綁定一次，避免重複註冊）
       this.bindEvents();
       this.bindUnlockHold();
+      this.initInstallPrompt();
 
       // 註冊 Service Worker (僅限 http/https)
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -173,6 +177,45 @@ window.SJ = window.SJ || {};
       });
     },
 
+    initInstallPrompt() {
+      const btn = document.getElementById('btnInstall');
+      if (!btn) return;
+
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+
+      if (isStandalone) {
+        btn.classList.add('hidden');
+        return;
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        this.deferredInstallPrompt = e;
+      });
+
+      window.addEventListener('appinstalled', () => {
+        this.deferredInstallPrompt = null;
+        btn.classList.add('hidden');
+        this.showToast('🎉 已安裝到桌面，可當成 App 使用！');
+      });
+    },
+
+    async handleInstallClick() {
+      if (this.deferredInstallPrompt) {
+        this.deferredInstallPrompt.prompt();
+        try {
+          const { outcome } = await this.deferredInstallPrompt.userChoice;
+          if (outcome === 'accepted') {
+            this.deferredInstallPrompt = null;
+          }
+        } catch (e) { /* ignore */ }
+      } else {
+        this.openModal('installModal');
+      }
+    },
+
     saveSettings() {
       Storage.saveSettings(this.settings);
     },
@@ -196,6 +239,7 @@ window.SJ = window.SJ || {};
       if (id === 'voiceModal') this.renderVoiceModal();
       if (id === 'timerModal') this.renderTimerModal();
       if (id === 'historyModal') this.renderHistoryModal();
+      if (id === 'themeModal') this.renderThemeModal();
       modal.classList.add('show');
     },
 
@@ -208,26 +252,77 @@ window.SJ = window.SJ || {};
       document.querySelectorAll('.modal.show').forEach((m) => m.classList.remove('show'));
     },
 
-    // --- 主題（深色 / 日間宣紙）與步頻 ---
-    applyTheme(theme) {
-      const isPaper = theme === 'paper';
-      document.body.classList.toggle('theme-paper', isPaper);
-      const btnText = document.getElementById('btnThemeText');
-      if (btnText) btnText.textContent = isPaper ? '深色' : '宣紙';
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', isPaper ? '#f4efe6' : '#06070a');
+    // --- 主題（6 套配色）與步頻 ---
+    getCurrentTheme() {
+      return THEMES.find((t) => t.id === this.settings.theme) || THEMES[0];
     },
 
-    toggleTheme() {
-      const next = this.settings.theme === 'paper' ? 'dark' : 'paper';
-      this.settings.theme = next;
+    applyTheme(themeId) {
+      const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
+      THEMES.forEach((t) => document.body.classList.remove(`theme-${t.id}`));
+      document.body.classList.remove('theme-light');
+
+      if (theme.id !== 'dark') {
+        document.body.classList.add(`theme-${theme.id}`);
+      }
+      if (theme.isLight) {
+        document.body.classList.add('theme-light');
+      }
+
+      const btnText = document.getElementById('btnThemeText');
+      if (btnText) btnText.textContent = theme.name.slice(0, 2);
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', theme.themeColor);
+    },
+
+    selectTheme(themeId) {
+      const theme = THEMES.find((t) => t.id === themeId);
+      if (!theme) return;
+      this.settings.theme = theme.id;
       this.saveSettings();
-      this.applyTheme(next);
+      this.applyTheme(theme.id);
       this.applyThemeByBpm(this.settings.bpm);
-      this.showToast(next === 'paper' ? '已切換為日間宣紙模式' : '已切換為深色模式');
+      this.renderThemeModal();
+      this.showToast(`已切換配色：${theme.name}`);
+    },
+
+    renderThemeModal() {
+      const grid = document.getElementById('themeGrid');
+      if (!grid) return;
+      const currId = this.getCurrentTheme().id;
+      grid.innerHTML = THEMES.map((t) => {
+        const isSel = t.id === currId;
+        const [bg, card, accent] = t.preview;
+        return `
+          <button class="theme-card ${isSel ? 'selected' : ''}" data-theme="${t.id}">
+            <div class="theme-swatch-bar" style="background:${bg}">
+              <span class="theme-swatch-pill" style="background:${card}"></span>
+              <span class="theme-swatch-dot" style="background:${accent}"></span>
+            </div>
+            <div class="theme-card-name">
+              <span>${escapeHtml(t.name)}</span>
+              ${isSel ? '<span style="color:var(--primary)">✓</span>' : ''}
+            </div>
+            <div class="theme-card-desc">${escapeHtml(t.desc)}</div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => this.selectTheme(btn.dataset.theme));
+      });
     },
 
     applyThemeByBpm(bpm) {
+      const theme = this.getCurrentTheme();
+      if (!theme.followBpm && theme.accent) {
+        document.documentElement.style.setProperty('--primary', theme.accent);
+        document.documentElement.style.setProperty('--primary-glow', theme.glow || 'rgba(78, 161, 255, 0.32)');
+        document.documentElement.style.setProperty('--primary-soft', `color-mix(in srgb, ${theme.accent} 16%, transparent)`);
+        return;
+      }
+
       let closest = PRESETS[3];
       let minDiff = Infinity;
       for (const p of PRESETS) {
@@ -237,8 +332,7 @@ window.SJ = window.SJ || {};
           closest = p;
         }
       }
-      const isPaper = this.settings && this.settings.theme === 'paper';
-      const primaryColor = isPaper ? (closest.lightColor || closest.color) : closest.color;
+      const primaryColor = theme.isLight ? (closest.lightColor || closest.color) : closest.color;
       document.documentElement.style.setProperty('--primary', primaryColor);
       document.documentElement.style.setProperty('--primary-glow', closest.glow);
       document.documentElement.style.setProperty('--primary-soft', `color-mix(in srgb, ${primaryColor} 15%, transparent)`);
@@ -618,7 +712,7 @@ window.SJ = window.SJ || {};
     applyFontSize(size) {
       const display = document.getElementById('textDisplay');
       if (!display) return;
-      display.classList.remove('font-sm', 'font-md', 'font-lg');
+      display.classList.remove('font-sm', 'font-md', 'font-lg', 'font-xl');
       display.classList.add(`font-${size}`);
     },
 

@@ -1,19 +1,40 @@
 {
+  "id": "./",
   "name": "超慢跑節拍器 Pro",
   "short_name": "超慢跑 Pro",
-  "description": "專業超慢跑節拍器，支援經書逐字跟拍、多款節拍音色、語音鼓勵與運動紀錄",
+  "description": "專業超慢跑節拍器，支援經書逐字跟拍、字拍微調、三段課表、6 套配色與離線使用",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#06070a",
-  "theme_color": "#06070a",
+  "background_color": "#f4efe6",
+  "theme_color": "#f4efe6",
   "lang": "zh-Hant",
+  "categories": ["health", "fitness", "lifestyle"],
   "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

@@ -18,11 +18,11 @@ window.SJ.Storage = {
     timerMinutes: 15, // 預設 15 分鐘（0 表示不限時）
     beatsPerChar: 1, // 1, 2, 4
     scriptureOffsetMs: -200, // 負值 = 字比節拍提早跳動 (ms)
-    fontSize: 'md', // sm, md, lg
+    fontSize: 'xl', // sm, md, lg, xl
     ttsEnabled: true,
     ttsIntervalSec: 60,
     milestoneAnnounce: true, // 階段語音報時
-    theme: 'dark' // dark | paper
+    theme: 'paper' // dark | paper | bamboo | sandalwood | sakura | ocean
   },
 
   loadSettings() {

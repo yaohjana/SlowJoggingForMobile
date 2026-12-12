@@ -9,6 +9,71 @@ window.SJ.PRESETS = [
   { bpm: 200, name: '爆發', color: '#b967ff', lightColor: '#7c3aed', glow: 'rgba(185, 103, 255, 0.35)' }
 ];
 
+window.SJ.THEMES = [
+  {
+    id: 'dark',
+    name: '靜夜極黑',
+    desc: '深邃暗黑，依步頻變色',
+    isLight: false,
+    followBpm: true,
+    themeColor: '#06070a',
+    preview: ['#06070a', '#171922', '#ff9f43']
+  },
+  {
+    id: 'paper',
+    name: '日間宣紙',
+    desc: '暖白宣紙，戶外護眼高對比',
+    isLight: true,
+    followBpm: true,
+    themeColor: '#f4efe6',
+    preview: ['#f4efe6', '#ebe4d7', '#c7640a']
+  },
+  {
+    id: 'bamboo',
+    name: '晨霧竹林',
+    desc: '沉靜墨綠，清幽自然氣息',
+    isLight: false,
+    followBpm: false,
+    accent: '#2ee59d',
+    glow: 'rgba(46, 229, 157, 0.34)',
+    themeColor: '#071410',
+    preview: ['#071410', '#10261f', '#2ee59d']
+  },
+  {
+    id: 'sandalwood',
+    name: '禪意暖檀',
+    desc: '溫潤檀木，沉浸木魚誦經',
+    isLight: false,
+    followBpm: false,
+    accent: '#f0b35a',
+    glow: 'rgba(240, 179, 90, 0.34)',
+    themeColor: '#150f0b',
+    preview: ['#150f0b', '#261b14', '#f0b35a']
+  },
+  {
+    id: 'sakura',
+    name: '櫻花粉霧',
+    desc: '柔和粉白，輕盈愉悅心情',
+    isLight: true,
+    followBpm: false,
+    accent: '#d63d6c',
+    glow: 'rgba(214, 61, 108, 0.28)',
+    themeColor: '#fdf4f6',
+    preview: ['#fdf4f6', '#f5e4e9', '#d63d6c']
+  },
+  {
+    id: 'ocean',
+    name: '深海靜謐',
+    desc: '午夜靛藍，專注俐落運動感',
+    isLight: false,
+    followBpm: false,
+    accent: '#38bdf8',
+    glow: 'rgba(56, 189, 248, 0.34)',
+    themeColor: '#07101f',
+    preview: ['#07101f', '#10203a', '#38bdf8']
+  }
+];
+
 window.SJ.PROGRAMS = [
   {
     id: 'beginner_15',

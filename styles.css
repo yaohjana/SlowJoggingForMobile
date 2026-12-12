@@ -25,6 +25,7 @@
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
 }
 
 html, body {
@@ -37,6 +38,7 @@ html, body {
   font-family: var(--font-sys);
   overflow: hidden;
   overflow-x: hidden;
+  overscroll-behavior: none;
   user-select: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -51,6 +53,10 @@ body {
 button, input, textarea {
   font-family: inherit;
   color: inherit;
+}
+
+button {
+  touch-action: manipulation;
 }
 
 input, textarea {
@@ -471,6 +477,8 @@ input, textarea {
 .text-display.font-sm { --scripture-size: clamp(20px, 5vw, 30px); }
 .text-display.font-md { --scripture-size: clamp(24px, 6vw, 38px); }
 .text-display.font-lg { --scripture-size: clamp(30px, 7.5vw, 48px); }
+.text-display.font-xl { --scripture-size: clamp(38px, 9.5vw, 62px); }
+.text-display.font-xl .text-line { line-height: 1.42; }
 
 .text-line.prev,
 .text-line.next {
@@ -706,6 +714,7 @@ body.showcase .text-line {
 
 body.showcase .text-display.font-sm .text-line { --scripture-size: clamp(26px, 6vw, 46px); }
 body.showcase .text-display.font-lg .text-line { --scripture-size: clamp(38px, 9vw, 72px); }
+body.showcase .text-display.font-xl .text-line { --scripture-size: clamp(46px, 11.5vw, 88px); line-height: 1.38; }
 
 body.showcase .zen-orb-wrap {
   width: 180px;
@@ -1406,7 +1415,211 @@ body.showcase.screen-locked .unlock-bar-wrap {
   z-index: 1;
 }
 
-/* --- 日間宣紙護眼模式 --- */
+.icon-btn.hidden {
+  display: none;
+}
+
+.install-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 2px;
+}
+
+.install-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.install-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* --- 主題配色網格與預覽色票 --- */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.theme-card {
+  position: relative;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  transition: border-color 0.2s, transform 0.12s, background 0.2s;
+}
+
+.theme-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.theme-card:active {
+  transform: scale(0.97);
+}
+
+.theme-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.theme-swatch-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.theme-swatch-pill {
+  flex: 1;
+  height: 100%;
+  border-radius: 6px;
+}
+
+.theme-swatch-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.theme-card-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.theme-card-desc {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.theme-dot-mini {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: inline-block;
+}
+
+/* --- 淺色主題共用基底（日間宣紙 / 櫻花粉霧） --- */
+body.theme-light .brand-badge,
+body.theme-light .btn-primary-run,
+body.theme-light .seg-btn.active,
+body.theme-light .btn-solid,
+body.theme-light .zen-orb {
+  color: #ffffff;
+}
+
+body.theme-light .btn-primary-run {
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 32%, transparent);
+}
+
+body.theme-light .btn-primary-run.is-running {
+  background: var(--text);
+  color: var(--bg) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+body.theme-light .breathing-ring {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+body.theme-light .breathing-ring.beat-strong {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+body.theme-light .stage-pill {
+  background: rgba(0, 0, 0, 0.055);
+}
+
+body.theme-light .progress-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+body.theme-light .segmented,
+body.theme-light .text-input,
+body.theme-light .text-area {
+  background: rgba(0, 0, 0, 0.055);
+}
+
+body.theme-light .option-item,
+body.theme-light .section-box,
+body.theme-light .bpm-card,
+body.theme-light .timer-card,
+body.theme-light .stat-tile,
+body.theme-light .theme-card {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+body.theme-light .option-item:hover,
+body.theme-light .bpm-card:hover,
+body.theme-light .theme-card:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+body.theme-light .modal-close {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+body.theme-light .sheet-handle {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+body.theme-light .toast {
+  background: var(--text);
+  color: var(--bg);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+body.theme-light .showcase-stats,
+body.theme-light .exit-showcase,
+body.theme-light .lock-trigger {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text);
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+body.theme-light .unlock-hold-btn {
+  background: var(--text);
+  color: var(--bg);
+}
+
+body.theme-light .modal-body {
+  scrollbar-color: rgba(0, 0, 0, 0.22) transparent;
+}
+
+body.theme-light .modal-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+/* 2. 日間宣紙 */
 body.theme-paper {
   --bg: #f4efe6;
   --surface: #ebe4d7;
@@ -1431,97 +1644,87 @@ body.theme-paper .stage-wrapper {
   box-shadow: 0 6px 24px rgba(60, 45, 25, 0.06);
 }
 
-body.theme-paper .brand-badge,
-body.theme-paper .btn-primary-run,
-body.theme-paper .seg-btn.active,
-body.theme-paper .btn-solid,
-body.theme-paper .zen-orb {
-  color: #ffffff;
-}
-
-body.theme-paper .btn-primary-run {
-  color: #ffffff !important;
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 32%, transparent);
-}
-
-body.theme-paper .btn-primary-run.is-running {
-  background: #221c16;
-  color: #faf7f0 !important;
-  box-shadow: 0 8px 20px rgba(34, 28, 22, 0.2);
-}
-
-body.theme-paper .breathing-ring {
-  background: rgba(255, 255, 255, 0.65);
-}
-
-body.theme-paper .breathing-ring.beat-strong {
-  border-color: #221c16;
-  color: #221c16;
-}
-
-body.theme-paper .stage-pill {
-  background: rgba(44, 35, 25, 0.06);
-}
-
-body.theme-paper .progress-track {
-  background: rgba(44, 35, 25, 0.1);
-}
-
-body.theme-paper .segmented,
-body.theme-paper .text-input,
-body.theme-paper .text-area {
-  background: rgba(44, 35, 25, 0.06);
-}
-
-body.theme-paper .option-item,
-body.theme-paper .section-box,
-body.theme-paper .bpm-card,
-body.theme-paper .timer-card,
-body.theme-paper .stat-tile {
-  background: rgba(44, 35, 25, 0.045);
-}
-
-body.theme-paper .option-item:hover,
-body.theme-paper .bpm-card:hover {
-  background: rgba(44, 35, 25, 0.09);
-}
-
-body.theme-paper .modal-close {
-  background: rgba(44, 35, 25, 0.08);
-}
-
-body.theme-paper .sheet-handle {
-  background: rgba(44, 35, 25, 0.22);
-}
-
-body.theme-paper .toast {
-  background: #221c16;
-  color: #faf7f0;
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
 body.theme-paper.showcase .stage-wrapper {
   background: #f6f1e7;
 }
 
-body.theme-paper .showcase-stats,
-body.theme-paper .exit-showcase,
-body.theme-paper .lock-trigger {
-  background: rgba(34, 28, 22, 0.1);
-  color: #221c16;
-  border-color: rgba(34, 28, 22, 0.2);
+/* 3. 晨霧竹林 */
+body.theme-bamboo {
+  --bg: #071410;
+  --surface: rgba(46, 229, 157, 0.065);
+  --surface-elevated: #0e211b;
+  --surface-hover: rgba(46, 229, 157, 0.12);
+  --border: rgba(140, 240, 198, 0.12);
+  --border-strong: rgba(140, 240, 198, 0.24);
+  --text: #eefaf4;
+  --text-secondary: rgba(226, 248, 238, 0.74);
+  --muted: rgba(190, 232, 212, 0.48);
 }
 
-body.theme-paper .unlock-hold-btn {
-  background: rgba(34, 28, 22, 0.88);
-  color: #faf7f0;
+body.theme-bamboo.showcase .stage-wrapper {
+  background: #040d0a;
 }
 
-body.theme-paper .modal-body {
-  scrollbar-color: rgba(44, 35, 25, 0.22) transparent;
+/* 4. 禪意暖檀 */
+body.theme-sandalwood {
+  --bg: #150f0b;
+  --surface: rgba(240, 179, 90, 0.07);
+  --surface-elevated: #231912;
+  --surface-hover: rgba(240, 179, 90, 0.13);
+  --border: rgba(245, 200, 138, 0.13);
+  --border-strong: rgba(245, 200, 138, 0.25);
+  --text: #faf3ea;
+  --text-secondary: rgba(246, 232, 214, 0.76);
+  --muted: rgba(220, 194, 162, 0.5);
 }
 
-body.theme-paper .modal-body::-webkit-scrollbar-thumb {
-  background: rgba(44, 35, 25, 0.22);
+body.theme-sandalwood.showcase .stage-wrapper {
+  background: #0d0906;
+}
+
+/* 5. 櫻花粉霧 */
+body.theme-sakura {
+  --bg: #fdf4f6;
+  --surface: #f5e4e9;
+  --surface-elevated: #fff9fa;
+  --surface-hover: #edd6dd;
+  --border: rgba(90, 38, 56, 0.12);
+  --border-strong: rgba(90, 38, 56, 0.22);
+  --text: #341b24;
+  --text-secondary: #6e4554;
+  --muted: #9b7382;
+  --danger: #d63031;
+}
+
+body.theme-sakura .ambient-light {
+  background:
+    radial-gradient(circle at 50% 15%, rgba(214, 61, 108, 0.14), transparent 60%),
+    radial-gradient(circle at 85% 88%, rgba(244, 143, 177, 0.16), transparent 55%);
+}
+
+body.theme-sakura .stage-wrapper {
+  background: linear-gradient(180deg, #fffafb 0%, #faedf1 100%);
+  box-shadow: 0 6px 24px rgba(120, 40, 70, 0.06);
+}
+
+body.theme-sakura.showcase .stage-wrapper {
+  background: #fef6f8;
+}
+
+/* 6. 深海靜謐 */
+body.theme-ocean {
+  --bg: #07101f;
+  --surface: rgba(56, 189, 248, 0.07);
+  --surface-elevated: #0e1c33;
+  --surface-hover: rgba(56, 189, 248, 0.13);
+  --border: rgba(147, 197, 253, 0.13);
+  --border-strong: rgba(147, 197, 253, 0.25);
+  --text: #f0f7ff;
+  --text-secondary: rgba(219, 234, 254, 0.76);
+  --muted: rgba(165, 196, 235, 0.5);
+}
+
+body.theme-ocean.showcase .stage-wrapper {
+  background: #040a14;
 }
 
